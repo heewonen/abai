@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Абай Құнанбайұлы — Рухани қазына</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold:       #c9a84c;
+            --gold-light: #e8c97a;
+            --gold-pale:  #f5e9cc;
+            --dark:       #0d0b08;
+            --dark-2:     #1a1510;
+            --dark-3:     #2a2018;
+            --warm-white: #faf7f2;
+            --text:       #2a1f0f;
+            --text-light: #6b5a3e;
+            --border:     rgba(201,168,76,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--warm-white);
+            color: var(--text);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .header-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/2/2e/Abay.jpg') center/cover no-repeat;
+            opacity: 0.18;
+            filter: sepia(80%) contrast(1.2);
+        }
+
+        .header-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at center bottom, rgba(201,168,76,0.12) 0%, transparent 70%),
+                linear-gradient(to bottom, rgba(13,11,8,0.4) 0%, rgba(13,11,8,0.75) 100%);
+        }
+
+        .header-ornament {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(201,168,76,0.15);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .header-ornament:nth-child(3) {
+            width: 450px;
+            height: 450px;
+            border-color: rgba(201,168,76,0.10);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-portrait {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 0 8px rgba(201,168,76,0.1), 0 20px 60px rgba(0,0,0,0.5);
+            animation: portraitReveal 1.2s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes portraitReveal {
+            from { opacity: 0; transform: scale(0.8); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .header-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            filter: sepia(20%) contrast(1.1);
+        }
+
+        .header-divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            color: var(--warm-white);
+            letter-spacing: 4px;
+            text-shadow: 0 4px 30px rgba(201,168,76,0.3);
+            animation: fadeUp 1s ease 0.3s both;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 2px;
+            animation: fadeUp 1s ease 0.6s both;
+        }
+
+        .header-dates {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 6px;
+            animation: fadeUp 1s ease 0.9s both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13,11,8,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.55);
+            padding: 18px 32px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.35s;
+            position: relative;
+        }
+
+        nav button::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%; right: 50%;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.35s;
+        }
+
+        nav button:hover              { color: var(--gold-light); }
+        nav button:hover::after       { left: 20%; right: 20%; }
+        nav button.nav-active         { color: var(--gold); }
+        nav button.nav-active::after  { left: 20%; right: 20%; }
+
+        /* ─── SECTIONS ─── */
+        .container { max-width: 1080px; margin: 60px auto 80px; padding: 0 24px; }
+
+        .section { display: none; animation: sectionReveal 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+        .section.active { display: block; }
+
+        @keyframes sectionReveal {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section heading */
+        .section-header            { text-align: center; margin-bottom: 50px; }
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--dark-3);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        .ornament-line span {
+            display: block;
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(to right, transparent, var(--gold));
+        }
+        .ornament-line span:last-child {
+            background: linear-gradient(to left, transparent, var(--gold));
+        }
+        .ornament-line .diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        /* ─── HOME ─── */
+        .bio-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .bio-portrait-col {
+            position: sticky;
+            top: 90px;
+        }
+
+        .bio-portrait-frame {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .bio-portrait-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 2px;
+            filter: sepia(15%) contrast(1.05);
+        }
+
+        .bio-portrait-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 12px 0 4px;
+            letter-spacing: 1px;
+        }
+
+        .bio-portrait-years {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            color: var(--gold);
+            text-align: center;
+            letter-spacing: 3px;
+            padding-bottom: 4px;
+        }
+
+        .bio-text p {
+            font-size: 1.1rem;
+            margin-bottom: 22px;
+            text-align: justify;
+            color: #2a1f0f;
+        }
+
+        .bio-text p:first-child::first-letter {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            float: left;
+            line-height: 0.75;
+            margin-right: 12px;
+            color: var(--gold);
+            padding-top: 6px;
+        }
+
+        .highlight-text { color: var(--dark-3); font-weight: 600; }
+
+        /* ─── WORDS ─── */
+        .words-intro {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 28px 36px 28px 56px;
+            margin-bottom: 50px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            position: relative;
+        }
+
+        .words-intro::before {
+            content: '❝';
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.4;
+            position: absolute;
+            top: 8px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .words-category {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 40px 0 24px;
+        }
+
+        .words-category h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: var(--dark-3);
+            white-space: nowrap;
+        }
+
+        .words-category-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--gold), transparent);
+        }
+
+        .word-content {
+            background: #fff;
+            border: 1px solid rgba(201,168,76,0.2);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+            padding: 32px 36px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            font-size: 1.08rem;
+            text-align: justify;
+        }
+
+        .word-number {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        /* ─── WORKS ─── */
+        .works-intro {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 50px;
+            font-style: italic;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+
+        .work-card {
+            background: #fff;
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.12);
+        }
+
+        .work-card-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background: var(--dark-2);
+        }
+
+        .work-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(20%) contrast(1.05);
+            transition: transform 0.5s ease;
+        }
+
+        .work-card:hover .work-card-img img { transform: scale(1.06); }
+
+        .work-card-img-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(13,11,8,0.85), transparent);
+            padding: 30px 20px 14px;
+        }
+
+        .work-card-img-label span {
+            font-family: 'Cinzel', serif;
+            font-size: 0.68rem;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+        }
+
+        .work-card-body          { padding: 24px 26px 28px; }
+        .work-card-body h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--dark-3);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .work-card-body p        { font-size: 1rem; color: var(--text-light); line-height: 1.75; }
+
+        .work-detail {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(201,168,76,0.2);
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.75;
+        }
+
+        .works-significance {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 44px 50px;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .works-significance h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .works-significance p { font-size: 1.08rem; line-height: 1.9; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 36px 20px;
+            background: var(--dark-2);
+            border-top: 1px solid var(--border);
+            color: rgba(255,255,255,0.3);
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 800px) {
+            .bio-layout            { grid-template-columns: 1fr; }
+            .bio-portrait-col      { position: static; max-width: 260px; margin: 0 auto; }
+            .works-grid            { grid-template-columns: 1fr; }
+            nav button             { padding: 14px 16px; font-size: 0.7rem; letter-spacing: 2px; }
+            .word-content          { padding: 22px 20px; }
+            .works-significance    { padding: 30px 24px; }
+            .header-ornament       { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+    <div class="header-bg"></div>
+    <div class="header-overlay"></div>
+    <div class="header-ornament"></div>
+    <div class="header-ornament"></div>
+
+    <div class="header-content">
+        <div class="header-portrait">
+            <img src="https://conf.okmpu.kz/sites/default/files/1_0.jpg" alt="Абай Құнанбайұлы">
+        </div>
+        <div class="header-divider"></div>
+        <div class="header-dates">1845 &nbsp;·&nbsp; 1904</div>
+        <h1>Абай Құнанбайұлы</h1>
+        <div class="header-divider"></div>
+        <p class="header-subtitle">Даналықтың өшпес жарығы</p>
+    </div>
+</header>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+    <button class="nav-active" onclick="show('home',this)">Басты бет</button>
+    <button onclick="show('words',this)">Қара сөздер</button>
+    <button onclick="show('works',this)">Еңбектері</button>
+</nav>
+
+<div class="container">
+
+    <!-- ══ БАСТЫ БЕТ ══ -->
+    <div id="home" class="section active">
+        <div class="section-header">
+            <h2>Өмірбаяны</h2>
+            <div class="ornament-line">
+                <span></span><div class="diamond"></div><span></span>
+            </div>
+        </div>
+
+        <div class="bio-layout">
+            <div class="bio-portrait-col">
+                <div class="bio-portrait-frame">
+                    <img src="https://semeylib.kz/wp-content/uploads/2019/07/54513281_322741541745424_7067992050627034940_n.jpg" alt="Абай Құнанбайұлы">
+                    <div class="bio-portrait-caption">Абай Құнанбайұлы</div>
+                    <div class="bio-portrait-years">1845 — 1904</div>
+                </div>
+            </div>
+
+            <div class="bio-text">
+                <p><span class="highlight-text">Абай (Ибраһим) Құнанбайұлы</span> — қазақтың ұлы ақыны, ағартушысы, жазба қазақ әдебиетінің, қазақ әдеби тілінің негізін қалаушы, философ, композитор, аудармашы, саяси қайраткер, қазақ мәдениетін жаңартуды көздеген реформатор. Абай осы күнгі Семей облысындағы Шыңғыс деген тауды жайлаған Тобықты руының ішінде, 1845 жылы туған.</p>
+                <p>Абай ислам дінінің қағидаларын барынша құрметтейтін діни отбасында өсіп, тәрбие алды. Оның әкесі Құнанбай қажы тобықты руының өте ықпалды, орыс тілін жақсы білген биі болды. Абай әуелі ауыл молдасынан сауат ашып, сосын Семейдегі Ахмет Риза медресесінде үш жыл оқып білім алады. Ол бала жасынан кітапқа құмар болды, араб-парсы және көне түркі әдебиетінің үлгілерімен танысты. Абай қазақтардың дәстүрлі әдет-ғұрып заңы мен ислам дінінің қағидаларын терең меңгерді. Онымен білім жарыстырудан молдалардың өздері қауіптенетін. Абай халық ауыз әдебиетінің үлгілерін өте жақсы білді. Мектеп қабырғасында оқып жүрген кезінде-ақ өзінің алғашқы өлеңдерін жаза бастады.</p>
+                <p>Абай орыс тілін тамаша меңгерді. Мұның өзі оның орыс ақыны М. Лермонтовтың бірқатар өлеңін қазақ тіліне аударуына мүмкіндік берді. Атап айтқанда, Абай М.Ю. Лермонтовтың «Шайтан» («Демон»), «Дұға» («Молитва»), «Қанжар», «Жолға шықтым бір жым-жырт түнде жалғыз», «Жалау» («Жалғыз жалау жалтылдап»), «Теректің сыйы» («Асау Терек долданып, буырқанып») сияқты өлендерін аударды. Абай А.С. Пушкиннің «Евгений Онегин» дастанының үзінділерін қазақы ұғымда жатық етіп еркін аударды. Абайдың Татьяна хатының сөзіне шығарған «Татьянаның қырдағы әні» қалың елдің сүйікті әніне айналды.</p>
+                <p>Қазақ ұлт-азаттық қозғалысының көрнекті жетекшісі Ә. Бөкейханов өз естеліктерінде ақындардың Пушкин мен Лермонтовтың Абай аударған өлеңдерін жақсы білетінін, оларды домбырада әнге қосып айтатынына көз жеткізгенін жазады. Орыс тілінен Абай аударған шығармалар қазақ әдебиетін байыта түсті. Абай орыстың ұлы ақындарының 50-ден астам өлеңін қазақ тіліне аударды.</p>
+                <p>Абай отандық тарихымыз бен әдебиетімізде аса көрнекті орын алады. Ол қазақтың ұлттық жазба әдебиетінің негізін қалады. Абай есімі дүниежүзі халықтары әдебиетінде Шекспир, Пушкин, Гётелермен қатар тұрады. Ақынның мол әдеби мұрасы тек бір халықтың ғана емес, бүкіл адамзаттың рухани қазынасы саналады. Қазақстанда ұлы Абайдың есімі көптеген елді мекендер мен көшелерге, Алматы Ұлттық университетіне, Абай атындағы опера және балет театрына берілген. Ұлы ақынның 150 жылдық мерейтойы 1995 жылы дүниежүзілік ЮНЕСКО көлемінде аталып өтті.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ ҚАРА СӨЗДЕР ══ -->
+    <div id="words" class="section">
+        <div class="section-header">
+            <h2>Қара сөздер (Ғақлия)</h2>
+            <div class="ornament-line">
+                <span></span><div class="diamond"></div><span></span>
+            </div>
+        </div>
+
+        <div class="words-intro">
+            Абайдың қара сөздері (Ғақлия) - ұлы ақынның сөз өнеріндегі көркемдік қуатын, философиядағы даналық дүниетанымын даралап көрсететін классикалық стильде жазылған прозалық шығармасы. Жалпы саны 45 бөлек шығармадан тұрады.
+        </div>
+
+        <div class="words-category">
+            <h3>Өмір туралы толғаныстар</h3>
+            <div class="words-category-line"></div>
+        </div>
+
+        <div class="word-content">
+            <span class="word-number">20-шы Қара сөз</span>
+            Тағдырдың жарлығын білесіздер - өзгерілмейді. Пендеде бір іс бар жалығу деген. Ол - тағдырда адаммен бірге жаратылған нәрсе, оны адам өзі тапқан емес. Оған егер бір еліксе, адам баласы құтылмағы қиын. Қайраттанып, сілкіп тастап кетсең де, ақырында тағы келіп жеңеді. Ақылы түгел, ойлы адамның баласы байқаса, осы адам баласының жалықпайтұғын нәрсесі бар ма екен? Тамақтан да, ойыннан да, күлкіден де, мақтаннан да, кербездіктен де, тойдан да, топтан да, қатыннан да көңіл, аз ба, көп пе, жалығады. Оның үшін бәрінің ғайыбын көреді, баянсызын біледі, көңілі бұрынғыдан да суый бастайды. Дүние бірқалыпты тұрмайды, адамның қуаты, ғұмыры бірқалыпты тұрмайды. Әрбір мақлұққа құдай тағала бірқалыпты тұрмақты берген жоқ. Енді көңіл қайдан бірқалыпты тұра алады?
+            <br><br>Бірақ осы жалығу деген әрнені көрем деген, көп көрген, дәмін, бағасын, бәрінің де баянсызын біліп жеткен, ойлы адамнан шығады. Соншалық ғұмырының баянсызын, дүниенің әрбір қызығының акырының шолақтығын көрген-білгендер тіршіліктен де жалықса болады. Бұлай болғанда ақымақтық, қайғысыздық та бір ғанибет екен деп ойлаймын.
+        </div>
+
+        <div class="word-content">
+            <span class="word-number">34-ші Қара сөз</span>
+            Жұрттың бәрі біледі өлетұғынын және өлім үнемі қартайтып келмейтұғынын, бір алғанды қата жібермейтұғынын. Қазақ осыған да, амал жоқ, нанады, анық өз ойына, ақылына тексертіп нанбайды. Және һәмманы жаратқан құдай бар, ахиретте сұрау алады, жамандыққа жазғырады, жақсылыққа жарылғайды, жазғыруы да, жарылғауы да пенде ісіне ұқсамайды, бегірек есепсіз қинауы да бар, бегірек есепсіз жетістіруі де бар деп - бәріне сендік дейді. Жоқ, онысына мен сенбеймін? Олар сендім десе де, анық сенген кісіге уайым ойлап не керек? Осы екеуіне лайықты жақсылықты өздері де іздеп таба береді. Егерде осы екеуіне бұлдыр сеніп отырса, енді неге сендіре аламыз? Оны қайтіп түзете аламыз? Оларды мұсылман деп, қалайша иманы бар ғой дейміз?
+            <br><br>Кімде-кім ахиретте де, дүниеде де қор болмаймын десе, білмек керек: еш адамның көңілінде екі қуаныш бірдей болмайды, екі ынтық құмарлық бірдей болмайды, екі қорқыныш, екі қайғы - олар да бірдей болмайды. Мұндай екі нәрсені бірдей болады деп айтуға мүмкін емес. Олай болғанда, қай адамның көңілінде дүние қайғысы, дүние қуанышы ахирет қайғысынан, ахирет қуанышынан артық болса - мұсылман емес. Енді ойлап қарай бер, біздің қазақ та мұсылман екен! Егерде екі нәрсе кез болса, бірі ахиретке керекті, бірі осы дүниеде керекті, бірін алса, бірі тимейтұғын болса, сонда біреу ахиретке керектіні алмай, екінші бір кез келгенде алармын деп, жоқ, егер кез болмайтұғын болса, кең құдай өзі кеңшілікпенен кешіреді дағы, мына кезі келіп тұрғанда мұны жіберіп болмас деп, дүниеге керектіні алса, енді ол кісі жанын берсе ахиретті дүниеге сатқаным жоқ деп, нануға бола ма?
+            <br><br>Адам баласына адам баласының бәрі - дос. Не үшін десең, дүниеде жүргенде туысың, өсуің, тоюың, ашығуың, қайғың, қазаң, дене бітімің, шыққан жерің, бармақ жерің - бәрі бірдей, ахиретке қарай өлуің, көрге кіруің, шіруің, көрден махшарда сұралуың - бәрі бірдей, екі дүниенің қайғысына, пәлесіне қаупің, екі дүниенің жақсылығына рахатың - бәрі бірдей екен. Бес күндік өмірің бар ма, жоқ па?.. Біріңе-бірің қонақ екенсің, өзің дүниеге де қонақ екенсің, біреудің білгендігіне білместігін таластырып, біреудің бағына, малына күндестік қылып, я көрсеқызарлық қылып, көз алартыспақ лайық па? Тілеуді құдайдан тілемей, пендедеп тілеп, өз бетімен еңбегімді жандыр демей, пәленшенікін әпер демек - ол құдайға айтарлық сөз бе? Құдай біреу үшін біреуге жәбір қылуына не лайығы бар? Екі ауыз сөздің басын қосарлық не ақылы жоқ, не ғылымы жоқ бола тұра, өзімдікін жөн қыламын деп, құр «ой, тәңір-ай!» деп таласа бергеннің несі сөз? Оның несі адам?
+        </div>
+
+        <div class="words-category">
+            <h3>Білім, ғылым, өнер туралы</h3>
+            <div class="words-category-line"></div>
+        </div>
+
+        <div class="word-content">
+            <span class="word-number">18-ші Қара сөз</span>
+            Адам баласына жыртықсыз, кірсіз, сыпайы киініп, һәм ол киімін былғап, былжыратып кимей, таза кимек - дұрыс іс. Ләкин өз дәулетінен артық киінбек, не киімі артық болмаса да, көңіліне қуат тұтып, тым айналдырмақ - кербездің ісі.
+            <br><br>Кербездің екі түрлі қылығы болады: бірі бет-пішінін, мұртын, мүшесін, жүрісін, қас-қабағын қолдан түзетіп, шынтағын көтеріп, қолын тарақтап әуре болмақ. Біреуі атын, киімін «айран ішерім» деп, солардың арқасында сыпайы, жұғымды жігіт атанбаққа, өзінен ілгерілерге елеулі болып, өзі қатардағының ішін күйдіріп, өзінен кейіншілерге «әттең, дүние-ай, осылардың атындай ат мініп, киіміндей киім кигеннің не арманы бар екен?!» - дейтұғын болмаққа ойланбақ.
+            <br><br>Мұның бәрі - масқаралық, ақымақтық. Мұны адам бір ойламасын, егерде бір ойласа, қайта адам болмағы - қиын іс. Кербез дегенді осындай кер, кердең немеден безіңдер деген сөзге ұқсатамын. Тегінде, адам баласы адам баласынан ақыл, ғылым, ар, мінез деген нәрселермен озбақ. Онан басқа нәрсеменен оздым ғой демектің бәрі де - ақымақтық.
+        </div>
+
+        <div class="word-content">
+            <span class="word-number">31-ші Қара сөз</span>
+            Естіген нәрсені ұмытпастыққа төрт түрлі себеп бар: әуелі - көкірегі байлаулы берік болмақ керек; екінші — сол нәрсені естігенде я көргенде ғибрәтлану керек, көңілденіп, тұшынып, ынтамен ұғу керек; үшінші — сол нәрсені ішінен бірнеше уақыт қайтарып ойланып, көңілге бекіту керек; төртінші - ой кеселі нәрселерден қашық болу керек. Егер кез болып қалса, салынбау керек. Ой кеселдері: уайымсыз салғырттық, ойыншы-күлкішілдік, я бір қайғыға салыну, я бір нәрсеге құмарлық пайда болу секілді. Бұл төрт нәрсе - күллі ақыл мен ғылымды тоздыратұғын нәрселер.
+        </div>
+
+        <div class="words-category">
+            <h3>Ел мінезін суреттеу</h3>
+            <div class="words-category-line"></div>
+        </div>
+
+        <div class="word-content">
+            <span class="word-number">6-шы Қара сөз</span>
+            Қазақтың бір мақалы: «Өнер алды - бірлік, ырыс алды -тірлік» дейді. Бірлік қандай елде болады, қайтсе тату болады - білмейді. Қазақ ойлайды: бірлік - ат ортақ, ас ортақ, киім ортақ, дәулет ортақ болса екен дейді. Олай болғанда байлықтан не пайда, кедейліктен не залал? Ағайын құрымай мал іздеп не керек? Жоқ, бірлік - ақылға бірлік, малға бірлік емес. Малыңды беріп отырсаң, атасы басқа, діні басқа, күні басқалар да жалданып бірлік қылады! Бірлік малға сатылса, антұрғандықтың басы осы. Ағайын алмай бірлік қылса керек, сонда әркім несібесін құдайдан тілейді, әйтпесе құдайдан тілемейді, шаруа іздемейді. Әуелі біріне-бірі пәле іздейді. Не түсін, не ажарын, не өкпесін бұлдап, ол болмаса, бір пәле салып, қорғалатып, әйтеуір бірін-бірі алдаудың амалын іздеседі. Мұның қай жерінен бірлік шықты?
+            <br><br>«Ырыс алды - тірлік» дейді, ол қай тірлік? Ол осы жан кеудеден шықпағандық па? Жоқ, ондай тірлік итте де бар. Ондай тірлікті қымбат көріп, бұлдаған адам өлімді жау көріп, ахиретке дұшпан болады. Жанын қорғалатып, жаудан қашып, қорқақ атанып, еңбек қылудан, қызмет қылудан қашып, еріншек атанып, ез атанып, дүниеде әлгі айтылған ырысқа дұшпан болады. Ол айтқан тірлік олар емес. Көкірегі, көңілі тірі болса, соны айтады. Өзің тірі болсаң да, көкірегің өлі болса, ақыл табуға сөз ұға алмайсың. Адал еңбекпен ерінбей жүріп мал табуға жігер қыла алмайсың.
+            <br><br>Кеселді жалқау, қылжақбас, Әзір тамақ, әзір ас, Сыртың - пысық, ішің - нас, Артын ойлап ұялмас, - болып жүріп, тірімін деме, онан да алла жіберген ақ бұйрықты өлімнің өзі артық.
+        </div>
+
+        <div class="word-content">
+            <span class="word-number">19-шы Қара сөз</span>
+            Адам ата-анадан туғанда есті болмайды: естіп, көріп, ұстап, татып ескерсе, дүниедегі жақсы, жаманды таниды дағы, сондайдан білгені, көргені көп болған адам білімді болады. Естілердің айтқан сөздерін ескеріп жүрген кісі өзі де есті болады. Әрбір естілік жеке өзі іске жарамайды. Сол естілерден естіп, білген жақсы нәрселерді ескерсе, жаман дегеннен сақтанса, сонда іске жарайды, сонда адам десе болады. Мұндай сөзді есіткенде шайқақтап, шалықтанып не салбырап, салғырттанып есітсе, не есіткен жерде қайта қайырып сұрап ұғайын деп тұшынбаса, не сол жерде сөздің расына көзі жетсе де, шыға беріп қайта қалпына кетсе, естіп-есітпей не керек? Осындай сөз танымайтұғын елге сөз айтқанша, өзіңді танитұғын шошқаны баққан жақсы деп бір хакім айтқан екен, сол секілді сөз болады.
+        </div>
+    </div>
+
+    <!-- ══ ЕҢБЕКТЕРІ ══ -->
+    <div id="works" class="section">
+        <div class="section-header">
+            <h2>Абайдың шығармашылық мұрасы</h2>
+            <div class="ornament-line">
+                <span></span><div class="diamond"></div><span></span>
+            </div>
+        </div>
+
+        <p class="works-intro">Абайдың көркемдік, әлеуметтік гуманистік және дінге көзқарастары терең білінген еңбектері қазақ мәдениетінің алтын діңгегі болып табылады.</p>
+
+        <div class="works-grid">
+
+            <div class="work-card">
+                <div class="work-card-img"
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ9CFpY3dj2fIBAUoWv31U8k2r7zQ49d6PLg&s" alt="Қара сөздер">
+                    <div class="work-card-img-label"><span>Проза · Философия</span></div>
+                </div>
+                <div class="work-card-body">
+                    <h4>Қара сөздер (Ғақлия)</h4>
+                    <p>Абайдың ең басты прозалық туындысы — ұлы ақынның сөз өнеріндегі көркемдік қуатын, философиядағы даналық дүниетанымын даралап көрсететін классикалық стильде жазылған 45 бөлек шығармадан тұратын трактат.</p>
+                    <div class="work-detail">«Қара сөздер» — этика, мораль, діл, тәрбие мәселелеріне арналған терең философиялық мәтін. Онда Абай өз халқын ғылым-білімге, адал еңбекке, ізгілікке шақырды. Шығарма кейін «Ғақлия» деп те аталды. XIX ғасырдың соңында жазылып, бүгінгі күнге дейін қазақ руханиятының асыл мұрасы болып табылады.</div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-card-img">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Abai_monument_in_Almaty.jpg/640px-Abai_monument_in_Almaty.jpg" alt="Абай поэзиясы">
+                    <div class="work-card-img-label"><span>Поэзия · Өлеңдер</span></div>
+                </div>
+                <div class="work-card-body">
+                    <h4>Поэзия және Поэмалар</h4>
+                    <p>Абай 170-тей өлең жазған. Оның ішінде «Ескендір», «Масғұт», «Әзім әңгімесі» атты үш поэмасы бар. Ол қазақ поэзиясына жаңа өлшемдер мен ұйқастар әкелді.</p>
+                    <div class="work-detail">«Жаз», «Күз», «Қыс», «Жазғытұры» — табиғат лирикасының шедевры. «Жасымда ғылым бар деп ескермедім», «Өлсем орным қара жер сыз болмай ма» сынды терең психологиялық өлеңдер жас буынның санасын қалыптастырды.</div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-card-img">
+                    <img src="https://live.staticflickr.com/7396/8728836254_0e3f9e0e0a_b.jpg" alt="Абай домбырамен">
+                    <div class="work-card-img-label"><span>Музыка · Композитор</span></div>
+                </div>
+                <div class="work-card-body">
+                    <h4>Музыкалық мұра</h4>
+                    <p>Абай — 20-ға жуық ән шығарған ірі композитор. Оның «Көзімнің қарасы», «Айттым сәлем, Қаламқас», «Желсіз түнде жарық ай» әндері бүгінгі күнге дейін халықтың сүйікті туындылары.</p>
+                    <div class="work-detail">Абай әндері жалаң музыкалық туынды ғана емес, сол кездің рухани, эстетикалық серпілісі еді. Ол қазақ халық музыкасының дәстүрін жалғастыра отырып, жаңа интонациялық нақыштар мен мазмұндар кіргізді. «Татьянаның хаты» — Пушкиннен аударылған, халық жадында мәңгі сақталған туынды.</div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-card-img">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Orest_Kiprensky_-_Portrait_of_Alexander_Pushkin.jpg/440px-Orest_Kiprensky_-_Portrait_of_Alexander_Pushkin.jpg" alt="Аудармалар">
+                    <div class="work-card-img-label"><span>Аудармалар · Дүниежүзілік классика</span></div>
+                </div>
+                <div class="work-card-body">
+                    <h4>Аудармалар — Дүниежүзілік классика</h4>
+                    <p>Пушкин, Лермонтов, Крылов, Гёте және Байрон шығармаларын қазақ тіліне шебер аударып, қазақ әдебиетін әлемдік классикамен байытты. 50-ден астам туынды аударылды.</p>
+                    <div class="work-detail">Абай А.С. Пушкиннің «Евгений Онегин» поэмасынан Татьяна хатын аударды. М.Ю. Лермонтовтың «Демон», «Молитва», «Парус» сынды шығармалары қазақ тілінде жаңа өмір сүрді. И.А. Крыловтың мысалдарын балалардың сүйікті оқуына айналдырды.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="works-significance">
+            <h3>Тарихи маңызы</h3>
+            <p>Абай есімі дүниежүзі халықтары әдебиетінде Шекспир, Пушкин, Гётелермен қатар тұрады. Ақынның мол әдеби мұрасы тек бір халықтың ғана емес, бүкіл адамзаттың рухани қазынасы саналады. Қазақстанда ұлы Абайдың есімі көптеген елді мекендер мен көшелерге, Алматы Ұлттық университетіне, Алматы қаласындағы Мемлекеттік академиялық опера және балет театрына берілген. Ұлы ақынның 150 жылдық мерейтойы 1995 жылы дүниежүзілік ЮНЕСКО деңгейінде аталып өтті. Оның мүсіні Мәскеу, Пекин, Тегеран, Берлин, Каир, Стамбул, Сарайево, Будапешт қалаларында орнатылған — бұл Абайдың бүкіл дүниежүзілік маңызын дәлелдейді.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 &nbsp;·&nbsp; Абай Құнанбайұлының шығармашылық мұрасы</p>
+</footer>
+
+<script>
+    function show(id, btn) {
+        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('nav-active'));
+        document.getElementById(id).classList.add('active');
+        if (btn) btn.classList.add('nav-active');
+        window.scrollTo({ top: document.querySelector('nav').offsetTop - 2, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
